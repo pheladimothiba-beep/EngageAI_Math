@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:EngageAI_Math.ViewModels"
+             x:Class="EngageAI_Math.Views.ConceptPage"
+             BackgroundColor="#FFFDE7">
+
+    <!-- BindingContext should be set from code or shell registration; keep XAML simple -->
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="✍️ Thinking Tab" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Label Text="Add your own concepts or notes here:" FontSize="16"/>
+
+            <Entry Placeholder="Concept Title" Text="{Binding Title}"/>
+            <Editor Placeholder="Concept Description" AutoSize="TextChanges" HeightRequest="80" Text="{Binding Description}"/>
+
+            <Button Text="Add Concept" Command="{Binding AddConceptCommand}" BackgroundColor="#FFB74D" TextColor="White"/>
+
+            <Label Text="Your Concepts:" FontSize="18" FontAttributes="Bold" Margin="0,10,0,5"/>
+            <CollectionView ItemsSource="{Binding Concepts}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#FF9800" CornerRadius="8" Padding="10" Margin="0,5,0,5">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold"/>
+                                <Label Text="{Binding Description}" FontSize="14"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

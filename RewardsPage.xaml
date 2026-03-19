@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EngageAI_Math.RewardsPage"
+             Title="RewardsPage">
+    
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="🏆 Rewards" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Label Text="Your XP Points:" FontSize="18"/>
+            <Label Text="{Binding XP}" FontSize="22" TextColor="#388E3C" FontAttributes="Bold"/>
+
+            <Label Text="Badges Earned:" FontSize="18" Margin="0,10,0,5"/>
+            <CollectionView ItemsSource="{Binding Badges}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#0288D1" CornerRadius="8" Padding="10" Margin="0,5,0,5" BackgroundColor="#B3E5FC">
+                            <Label Text="{Binding .}" FontSize="16" HorizontalOptions="Center"/>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
